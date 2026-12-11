@@ -1,8 +1,11 @@
 {
   "$schema": "https://langgra.ph/schema.json",
-  "dependencies": ["."],
+  "dependencies": [
+    "."
+  ],
   "graphs": {
-    "agent": "./src/react_agent/graph.py:graph"
+    "agent": "./src/react_agent/graph.py:graph",
+    "plan_execute": "./src/react_agent/plan_execute.py:graph"
   },
   "env": ".env"
 }
