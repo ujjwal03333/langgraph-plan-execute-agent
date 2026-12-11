@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field, fields
+from pathlib import Path
 from typing import Annotated
 
 from . import prompts
@@ -36,6 +37,26 @@ class Context:
         },
     )
 
+    notes_dir: str = field(
+        default=str(Path(__file__).parent / "notes"),
+        metadata={
+            "description": "Folder of Markdown/text notes searched by search_notes."
+        },
+    )
+
+    max_plan_steps: int = field(
+        default=4,
+        metadata={"description": "Upper bound on steps the planner may produce."},
+    )
+
+    max_tool_calls: int = field(
+        default=8,
+        metadata={
+            "description": "Tool-call budget for one plan-and-execute run. When it is used "
+            "up, the executor must answer from what it already has."
+        },
+    )
+
     def __post_init__(self) -> None:
         """Fetch env vars for attributes that were not passed as args."""
         for f in fields(self):
@@ -43,4 +64,7 @@ class Context:
                 continue
 
             if getattr(self, f.name) == f.default:
-                setattr(self, f.name, os.environ.get(f.name.upper(), f.default))
+                value = os.environ.get(f.name.upper(), f.default)
+                if isinstance(f.default, int) and isinstance(value, str):
+                    value = int(value)
+                setattr(self, f.name, value)
