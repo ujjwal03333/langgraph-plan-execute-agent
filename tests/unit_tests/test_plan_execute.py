@@ -94,7 +94,7 @@ async def test_tool_budget_is_enforced(monkeypatch: pytest.MonkeyPatch) -> None:
     assert out["messages"][-1].content == "Refunds within 30 days [refund-policy.md]."
 
 
-async def test_unparseable_plan_falls_back_to_single_step(
+async def test_unparsable_plan_falls_back_to_single_step(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     model = ScriptedChatModel(

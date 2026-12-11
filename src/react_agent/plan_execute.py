@@ -3,7 +3,7 @@
 Flow: ``plan`` -> (``act`` <-> ``tools``)* per step -> ``record`` -> ... -> ``synthesize``.
 
 - The planner writes a short JSON list of steps (capped by ``max_plan_steps``); anything
-  unparseable falls back to a one-step plan, so a weak model degrades to plain ReAct.
+  unparsable falls back to a one-step plan, so a weak model degrades to plain ReAct.
 - The executor runs a ReAct loop for the current step with the tools bound.
 - A run-wide tool-call budget (``max_tool_calls``) is enforced: once used up, tools are
   unbound and any further tool calls the model emits are dropped.

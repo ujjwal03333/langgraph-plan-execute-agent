@@ -57,7 +57,7 @@ ruff check . && ruff format --check . && mypy --strict src
 - tools run per step and their real output reaches the model
 - step 2's prompt includes step 1's result
 - the budget drops over-limit calls
-- an unparseable plan falls back to one step
+- an unparsable plan falls back to one step
 - the upstream ReAct graph still works offline with the new tools
 - the calculator rejects unsafe input
 
