@@ -1,9 +1,10 @@
 [project]
-name = "react-agent"
-version = "0.0.1"
-description = "Starter template for making a custom Reasoning and Action agent (using tool calling) in LangGraph."
+name = "langgraph-plan-execute-agent"
+version = "0.1.0"
+description = "Plan-and-execute LangGraph agent with a safe calculator, BM25 note search and a run-wide tool-call budget."
 authors = [
     { name = "William Fu-Hinthorn", email = "13333726+hinthornw@users.noreply.github.com" },
+    { name = "Ujjwal Singh" },
 ]
 readme = "README.md"
 license = "MIT"
