@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 
-# If another scheduled run starts while this workflow is still running,
+# If another run starts while this workflow is still running,
 # cancel the earlier run in favor of the next run.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
