@@ -38,7 +38,7 @@ Both graphs are registered in `langgraph.json`: `agent` (upstream ReAct) and `pl
 ## Run
 
 ```bash
-uv venv && uv pip install -e . pytest anyio ruff mypy
+uv venv && uv pip install -e . "langgraph-cli[inmem]" pytest anyio ruff mypy
 cp .env.example .env            # add a model key, e.g. ANTHROPIC_API_KEY or OPENAI_API_KEY
 langgraph dev                   # LangGraph Studio; pick the "plan_execute" graph
 ```

@@ -18,6 +18,8 @@ All commits after `14c6f7d`:
   - `prompts.py`: added planner, executor and synthesizer prompts.
   - `langgraph.json`: registered the `plan_execute` graph.
   - `.env.example`: documented the optional settings.
+  - `pyproject.toml`: project name, description and author list (upstream author kept); `Makefile` trimmed to targets that work here.
+  - CI: fixed the codespell step, made the integration-test workflow manual-only (it needs real API keys) and removed the upstream Dependabot config.
 - Docs: new `README.md`, `ATTRIBUTION.md`, `CHANGELOG.md`; the upstream README moved unedited to `UPSTREAM_README.md`
 
 Work on these changes was done with help from an AI coding assistant; the tests run without network access.
