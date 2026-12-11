@@ -1,11 +1,10 @@
-# This workflow will run integration tests for the current project once per day
+# Integration tests call a real model and need ANTHROPIC_API_KEY (plus optional TAVILY/LANGSMITH
+# keys) as repository secrets. They are manual-only so CI never fails for missing secrets.
 
 name: Integration Tests
 
 on:
-  schedule:
-    - cron: "37 14 * * *" # Run at 7:37 AM Pacific Time (14:37 UTC) every day
-  workflow_dispatch: # Allows triggering the workflow manually in GitHub UI
+  workflow_dispatch: # run from the Actions tab after adding the secrets
 
 permissions:
   contents: read
