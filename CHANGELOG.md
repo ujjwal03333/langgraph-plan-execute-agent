@@ -2,6 +2,12 @@
 
 Changes on top of upstream `langchain-ai/react-agent` at `14c6f7d`.
 
+## [0.1.1] - 2026-12-12
+### Changed
+- Fixed the failing codespell CI step.
+- Integration tests (real model, API keys) now run manually only; removed the upstream Dependabot config.
+- Project metadata names this repo; Makefile trimmed to working targets; `.env.example` cleaned up; README installs `langgraph-cli`.
+
 ## [0.1.0] - 2026-12-12
 ### Added
 - `plan_execute` graph: plan → per-step ReAct with tools → record → synthesize, with a run-wide tool-call budget and plan-parsing fallbacks.
